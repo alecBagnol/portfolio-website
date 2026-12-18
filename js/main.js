@@ -1,3 +1,8 @@
+const currentYear = new Date().getFullYear();
+document.querySelectorAll("[data-year]").forEach(element => {
+    element.textContent = " - " + currentYear;
+});
+
 // Select every element in the nav menu
 var menuElements = document.querySelectorAll("header nav ul li");
 
@@ -39,3 +44,28 @@ function scrollToElementVerticalPosition(e){
         behavior: 'smooth'
     });
 }
+
+const toolkit = document.querySelector(".toolkit");
+const tools = toolkit.querySelectorAll("article");
+const controls = document.createElement("div");
+controls.className = "toolkit-controls";
+controls.setAttribute("role", "group");
+controls.setAttribute("aria-label", "Select a technology to see how I use it");
+
+function showTool(index) {
+    tools.forEach((tool, i) => {
+        tool.hidden = i !== index;
+        controls.children[i].setAttribute("aria-pressed", String(i === index));
+    });
+}
+
+tools.forEach((tool, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = tool.querySelector("h3").textContent;
+    button.setAttribute("aria-controls", tool.id);
+    button.addEventListener("click", () => showTool(index));
+    controls.append(button);
+});
+toolkit.before(controls);
+showTool(0);
