@@ -45,7 +45,7 @@ header h1{
 header h2{
     display: inline-block;
     flex-grow: 0;
-    font-size: 4.2rem;
+    font-size: 3rem;
     font-weight: 100;
     line-height: 3.5rem;
     background-color: var(--textDark);
@@ -127,19 +127,16 @@ header .contact__links .linkedin::after{
 header .contact__links .email::after{
     background: linear-gradient(to right, #BB201D, #DE4032);
 }
-header .contact__links .twitter::after{
-    background: linear-gradient(to right, #1C93E4, #30C2F2);
+header .contact__links .x::after{
+    background: linear-gradient(to right, #111, #333);
 }
-header .contact__links .leetcode::after{
-    background: linear-gradient(to right, #8b5a0f, #EB971A);
-}
-header .contact__links a object{
+header .contact__links a :is(object, svg){
     width: 4em;
     height: 4em;
     transition: all .2s ease-in-out;
     pointer-events: none;
 }
-header .contact__links a:hover object{
+header .contact__links a:hover :is(object, svg){
     transform: scale(1.2);
 }
 header ul li{
@@ -319,8 +316,53 @@ main .projects__item:hover p{
     bottom: 0;
     opacity: .98;
 }
-main .tech__item{
-  padding-bottom: 2rem;
+.toolkit-controls {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .8rem;
+}
+.toolkit-controls button {
+  min-height: 4.8rem;
+  padding: .6rem .2rem;
+  border: 1px solid #444;
+  border-radius: .5rem;
+  background: var(--cardBgDark);
+  color: var(--textDark);
+  font: 1.7rem var(--secondaryFont);
+  cursor: pointer;
+}
+.toolkit-controls button:hover,
+.toolkit-controls button:focus-visible {
+  border-color: var(--go);
+}
+.toolkit-controls button[aria-pressed="true"] {
+  background: var(--textDark);
+  color: var(--bgDark);
+}
+.toolkit article {
+  margin-top: 1.6rem;
+  padding: 1.8rem 2rem;
+  border-left: .3rem solid var(--go);
+  background: var(--cardBgDark);
+}
+.toolkit p {
+  margin-top: .8rem;
+  line-height: 1.45;
+}
+.toolkit a {
+  display: inline-block;
+  margin-top: 1.2rem;
+  color: var(--textDark);
+  font-size: 1.6rem;
+}
+@media (max-width: 1240px) {
+  .toolkit-controls {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .toolkit-controls button {
+    min-height: 44px;
+    font-size: max(14px, 1.7rem);
+  }
 }
 
 header footer{
@@ -552,9 +594,6 @@ section {
   header h1, header h3{
     font-size: 7rem;
   }
-  header h2{
-    font-size: 4.2rem;
-  }
   header p, #about p, #tech p{
     font-size: 2rem;
   }
@@ -607,8 +646,8 @@ section {
     line-height: .8;
   }
   header h2{
-    font-size: 8rem;
-    line-height: .6;
+    font-size: min(5vw, 4rem);
+    line-height: 1.15;
   }
   header p, #about p, #tech p{
     font-size: 2rem;
